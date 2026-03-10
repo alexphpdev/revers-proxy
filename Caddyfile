@@ -1,0 +1,16 @@
+# Replace *.localhost with your real domains on deploy.
+# Upstream targets should stay as Docker service names on the shared network.
+
+http://reminder.localhost {
+    reverse_proxy reminder-telegram-bot:80
+}
+
+# Example internal project #1
+http://project-one.localhost {
+    reverse_proxy project-one:8080
+}
+
+# Example internal project #2
+http://project-two.localhost {
+    reverse_proxy project-two:3000
+}
