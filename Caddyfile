@@ -1,16 +1,24 @@
 # Replace *.localhost with your real domains on deploy.
+# Use HTTPS site labels for production, for example:
+# reminder.example.com {
+#	reverse_proxy reminder-telegram-bot:80
+# }
+#
+# Caddy enables HTTP/3 automatically for HTTPS sites when UDP/443 is published
+# and allowed by the host firewall. The http://*.localhost examples below stay
+# HTTP-only for local development.
 # Upstream targets should stay as Docker service names on the shared network.
 
 http://reminder.localhost {
-    reverse_proxy reminder-telegram-bot:80
+	reverse_proxy reminder-telegram-bot:80
 }
 
 # Example internal project #1
 http://project-one.localhost {
-    reverse_proxy project-one:8080
+	reverse_proxy project-one:8080
 }
 
 # Example internal project #2
 http://project-two.localhost {
-    reverse_proxy project-two:3000
+	reverse_proxy project-two:3000
 }
